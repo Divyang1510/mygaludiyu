@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Will You Be My Valentine ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&family=Pacifico&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{
+  margin:0;font-family:Poppins,sans-serif;
+  background:linear-gradient(135deg,#ffd6e8,#fff1f7);
+  overflow-x:hidden;color:#333
+}
+section{min-height:100vh;display:none;align-items:center;justify-content:center;padding:40px 18px}
+section.active{display:flex}
+.container{max-width:1100px;width:100%;display:flex;gap:40px;align-items:center;justify-content:space-between}
+.center{text-align:center}
+h1,h2{font-family:Pacifico,cursive;color:#ff4d88;margin-bottom:15px}
+p{line-height:1.75;font-size:1.05rem}
+.photos img{
+  width:100%;max-width:420px;border-radius:20px;
+  box-shadow:0 14px 30px rgba(0,0,0,.18);
+  background:#fff
+}
+button{
+  background:#ff4d88;color:#fff;border:none;
+  padding:14px 34px;font-size:1.05rem;border-radius:50px;
+  cursor:pointer;margin-top:18px;
+  box-shadow:0 8px 22px rgba(255,77,136,.45)
+}
+.secondary{
+  background:#fff;color:#ff4d88;border:2px solid #ff4d88
+}
+.proposal-box{position:relative;width:100%;max-width:320px;height:220px;margin:30px auto 0}
+#noBtn{position:absolute;left:160px;top:120px;background:#fff;color:#ff4d88;border:2px solid #ff4d88}
+.heart{position:fixed;bottom:-20px;animation:float 6s linear infinite;pointer-events:none}
+@keyframes float{to{transform:translateY(-120vh)}}
+.confetti{position:fixed;top:-10px;animation:confetti 3s linear infinite;pointer-events:none}
+@keyframes confetti{to{transform:translateY(120vh) rotate(360deg)}}
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1}}
+.card{
+  background:#fff;border-radius:18px;padding:18px;
+  box-shadow:0 10px 25px rgba(0,0,0,.15)
+}
+.camera-wrap{
+  display:none;gap:14px;flex-direction:column;align-items:center;margin-top:18px
+}
+video, canvas{
+  width:100%;max-width:320px;border-radius:16px;background:#000
+}
+.small{font-size:.9rem;opacity:.8}
+@media(max-width:768px){
+  .container{flex-direction:column;text-align:center}
+  .photos img{max-width:90%}
+}
+</style>
+</head>
+
+<body>
+<!-- MUSIC: explicit user action button for iOS reliability -->
+<audio id="bgMusic" loop>
+  <source src="./music.mp3" type="audio/mpeg">
+</audio>
+
+<section id="p1" class="active">
+  <div class="container">
+    <div>
+      <h1>Hey Galudiyu ❤️</h1>
+      <p>I could’ve said this in a message… but you deserve something unforgettable.</p>
+      <button onclick="startMusic()">Play music 🎶</button><br/>
+      <button onclick="go(2)">Continue 💕</button>
+      <p class="small">If photos don’t show, make sure <b>image1.jpg</b> is in the same folder.</p>
+    </div>
+    <div class="photos"><img src="./image1.jpg" alt="Photo 1"></div>
+  </div>
+</section>
+
+<section id="p2">
+  <div class="container">
+    <div>
+      <h2>Us 🥰</h2>
+      <p>You are my calm in chaos, my smile without effort, my favourite forever.</p>
+      <button onclick="go(3)">One Last Question 💖</button>
+      <p class="small">Photos load from the same folder as this file.</p>
+    </div>
+    <div class="photos"><img src="./image2.jpg" alt="Photo 2"></div>
+  </div>
+</section>
+
+<section id="p3">
+  <div class="center">
+    <h1>Will you be my Valentine? 💘</h1>
+    <p id="tease">Choose wisely 😏</p>
+    <div class="proposal-box">
+      <button onclick="yes()">YES 💖</button>
+      <button id="noBtn">NO 😜</button>
+    </div>
+  </div>
+</section>
+
+<section id="p4">
+  <div class="center">
+    <h1>YAYYYYY!!! 🎉❤️</h1>
+    <p>This moment means more to me than you know.</p>
+
+    <button onclick="revealMessage()">One more thing… 💌</button>
+
+    <div id="secret" class="card" style="display:none;margin-top:18px;animation:fadeIn .6s ease">
+      <p>
+        My Galudiyu…<br/><br/>
+        I’ve replayed a thousand moments of us in my head — the laughs, the silences,
+        the way everything feels lighter when you’re around. I miss you in the
+        smallest gaps of the day, in between breaths, in songs that don’t even belong
+        to us yet somehow do. Loving you feels calm and brave at the same time.
+        If love had a place to rest, it would choose you every single time. ❤️
+        <br/><br/>
+        Thank you for being you. Thank you for choosing me.
+      </p>
+
+      <button class="secondary" onclick="openCamera()">
+        Oh my baby is blushing… let me see 😳
+      </button>
+
+      <div class="camera-wrap" id="cameraWrap">
+        <video id="video" autoplay playsinline></video>
+        <button onclick="takePhoto()">Click 📸</button>
+        <canvas id="canvas" style="display:none"></canvas>
+        <button id="shareBtn" style="display:none" onclick="sharePhoto()">
+          Share with ❤️
+        </button>
+        <p class="small">
+          Tip: If direct WhatsApp share isn’t supported on this phone,
+          we’ll open WhatsApp with the message and you can attach the photo.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+/* MUSIC */
+function startMusic(){
+  const m=document.getElementById('bgMusic');
+  m.play().catch(()=>{});
+}
+
+/* NAV */
+function go(n){
+  document.querySelectorAll('section').forEach(s=>s.classList.remove('active'));
+  document.getElementById('p'+n).classList.add('active');
+  window.scrollTo(0,0);
+}
+
+/* NO BUTTON */
+const noBtn=document.getElementById('noBtn');
+const tease=document.getElementById('tease');
+const lines=['Heyyy 😜','Not there 😂','Try again 😈','You can’t escape ❤️'];
+function moveNo(){
+  const box=document.querySelector('.proposal-box');
+  const maxX=box.clientWidth-100;
+  const maxY=box.clientHeight-50;
+  noBtn.style.left=Math.random()*maxX+'px';
+  noBtn.style.top=Math.random()*maxY+'px';
+  tease.innerText=lines[Math.floor(Math.random()*lines.length)];
+}
+noBtn.addEventListener('mouseover',moveNo);
+noBtn.addEventListener('touchstart',moveNo);
+
+/* YES */
+function yes(){ go(4); celebrate(); }
+
+/* REVEAL */
+function revealMessage(){
+  document.getElementById('secret').style.display='block';
+}
+
+/* HEARTS */
+setInterval(()=>{
+  const h=document.createElement('div');
+  h.className='heart'; h.innerHTML='❤️';
+  h.style.left=Math.random()*100+'vw';
+  h.style.fontSize=(14+Math.random()*20)+'px';
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),6000);
+},650);
+
+/* CONFETTI */
+function celebrate(){
+  for(let i=0;i<28;i++){
+    const c=document.createElement('div');
+    c.className='confetti'; c.innerHTML='💖';
+    c.style.left=Math.random()*100+'vw';
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(),3500);
+  }
+}
+
+/* CAMERA */
+let stream;
+async function openCamera(){
+  const wrap=document.getElementById('cameraWrap');
+  wrap.style.display='flex';
+  const video=document.getElementById('video');
+  try{
+    stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user'},audio:false});
+    video.srcObject=stream;
+  }catch(e){
+    alert('Camera permission is needed to take a selfie.');
+  }
+}
+
+function takePhoto(){
+  const video=document.getElementById('video');
+  const canvas=document.getElementById('canvas');
+  const ctx=canvas.getContext('2d');
+  canvas.width=video.videoWidth;
+  canvas.height=video.videoHeight;
+  ctx.drawImage(video,0,0);
+  canvas.style.display='block';
+  document.getElementById('shareBtn').style.display='inline-block';
+  if(stream){ stream.getTracks().forEach(t=>t.stop()); }
+}
+
+async function sharePhoto(){
+  const canvas=document.getElementById('canvas');
+  const blob=await new Promise(res=>canvas.toBlob(res,'image/jpeg',0.9));
+  const file=new File([blob],'selfie.jpg',{type:'image/jpeg'});
+
+  const text='I love you too ❤️';
+  const waFallback=()=>{
+    window.open('https://wa.me/919724421236?text='+encodeURIComponent(text),'_blank');
+  };
+
+  if(navigator.canShare && navigator.canShare({files:[file]})){
+    try{
+      await navigator.share({files:[file],text});
+    }catch(e){
+      waFallback();
+    }
+  }else{
+    waFallback();
+  }
+}
+</script>
+</body>
+</html>
